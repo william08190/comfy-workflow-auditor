@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfy-workflow-auditor"
+version = "0.1.0"
+description = "Audit ComfyUI workflow JSON files for model, asset, and custom node portability."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "william08190" }]
+keywords = ["comfyui", "workflow", "stable-diffusion", "audit", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+comfy-audit = "comfy_workflow_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["comfy_workflow_auditor*"]
