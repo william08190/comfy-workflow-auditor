@@ -1,0 +1,53 @@
+name: Workflow audit or repair request
+description: Request help auditing or repairing a ComfyUI workflow.
+title: "[Workflow]: "
+labels: ["workflow-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share enough detail to reproduce the portability or runtime problem.
+        Do not include private API keys, passwords, paid model files, or customer data.
+  - type: input
+    id: runner
+    attributes:
+      label: Runner or environment
+      description: Local ComfyUI, RunningHub, Comfy Cloud, RunPod, Modal, or another runner.
+      placeholder: "Example: ComfyUI local on macOS, RunningHub, Comfy Cloud"
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow JSON or link
+      description: Paste a minimal workflow JSON, attach it, or link to a public gist/repo.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: error-log
+    attributes:
+      label: Error log
+      description: Paste the first relevant missing-node, missing-model, or runtime error.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: Describe what the workflow should generate or export.
+    validations:
+      required: true
+  - type: dropdown
+    id: help-type
+    attributes:
+      label: Requested help
+      options:
+        - Audit report only
+        - Repair workflow JSON
+        - Port workflow to another runner
+        - Debug output retrieval
+        - Other
+    validations:
+      required: true
